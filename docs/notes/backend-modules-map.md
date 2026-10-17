@@ -6,3 +6,9 @@ Notes on `pandittalk-backend/apps/user-service/src`:
 - `redis` - cache, OTPs, locks, Socket.IO adapter
 - `config` - env parsing
 - `common`, `lib`, `dto` - shared guards and DTOs
+
+## Core domain
+- `auth` - phone OTP, Google/Apple login, JWT + refresh tokens
+- `customer` - profile, family members, saved contexts
+- `experts` - pandit directory & filters
+- `bookings` - Chat Now queue and scheduled sessions
