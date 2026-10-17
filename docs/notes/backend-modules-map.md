@@ -12,3 +12,9 @@ Notes on `pandittalk-backend/apps/user-service/src`:
 - `customer` - profile, family members, saved contexts
 - `experts` - pandit directory & filters
 - `bookings` - Chat Now queue and scheduled sessions
+
+## Other modules
+- `chat` (Socket.IO `/chat` + MongoDB history)
+- `webrtc` (STUN/TURN session config)
+- `wallet` (balance & payment verification)
+- `articles`, `notifications`, `reports`, `tools`, `avatar`, `admin`
