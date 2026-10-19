@@ -4,3 +4,7 @@
 - **Redis (Redis Cloud)**: cache, OTP state, rate limits, Socket.IO adapter, timer/notification locks.
 - **MongoDB (Atlas)**: chat messages only (`MONGODB_DATABASE=pandittalk`).
 - **Cloudinary**: uploaded avatars and media.
+
+## Local override (`docker-compose.local.yml`)
+- Runs `postgres:16-alpine`, `redis:7-alpine`, and `mongo:7-jammy` locally.
+- Switches `AVATAR_STORAGE` to `local` (`/static/avatars`) and `OTP_SMS_PROVIDER` to `none`.
