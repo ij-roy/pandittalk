@@ -10,3 +10,7 @@ Captured during OTP verification on `User`:
 
 ## Sessions
 Stored in `auth_sessions` with `tokenHash`, `expiresAt`, `revokedAt`, and `replacedById`.
+
+## Test OTP Allowlists
+- Keep `ALLOW_TEST_OTP=false` in production.
+- Local demos only enable it alongside `TEST_OTP_PHONE_ALLOWLIST` and `ADMIN_TEST_OTP_PHONE_ALLOWLIST`.
