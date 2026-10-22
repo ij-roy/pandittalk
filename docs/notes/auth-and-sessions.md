@@ -14,3 +14,8 @@ Stored in `auth_sessions` with `tokenHash`, `expiresAt`, `revokedAt`, and `repla
 ## Test OTP Allowlists
 - Keep `ALLOW_TEST_OTP=false` in production.
 - Local demos only enable it alongside `TEST_OTP_PHONE_ALLOWLIST` and `ADMIN_TEST_OTP_PHONE_ALLOWLIST`.
+
+## Token Lifetimes
+- Access JWT: `15m` (`JWT_EXPIRES_IN`)
+- Refresh session: `30` days (`REFRESH_TOKEN_TTL_DAYS`)
+- Rotation marks the old row with `revokedAt` and `replacedById`.
