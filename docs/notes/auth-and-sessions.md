@@ -26,3 +26,7 @@ Stored in `auth_sessions` with `tokenHash`, `expiresAt`, `revokedAt`, and `repla
 
 ## Changing Phone Numbers
 Phone updates create a `PhoneChangeChallenge` tied to `userId` instead of overwriting `phoneNumber` before OTP confirmation.
+
+## CORS & Cookies
+- `ALLOWED_ORIGINS`: comma-separated web/dashboard origins.
+- `COOKIE_SECURE`: `true` over HTTPS, `false` only for local HTTP Compose.
