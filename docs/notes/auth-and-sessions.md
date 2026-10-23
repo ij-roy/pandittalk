@@ -19,3 +19,7 @@ Stored in `auth_sessions` with `tokenHash`, `expiresAt`, `revokedAt`, and `repla
 - Access JWT: `15m` (`JWT_EXPIRES_IN`)
 - Refresh session: `30` days (`REFRESH_TOKEN_TTL_DAYS`)
 - Rotation marks the old row with `revokedAt` and `replacedById`.
+
+## OAuth Subjects
+- `googleSub` (`google_sub`) and `appleSub` (`apple_sub`) are unique on `User`.
+- Users without a phone go through phone linking after OAuth login.
