@@ -23,3 +23,6 @@ Stored in `auth_sessions` with `tokenHash`, `expiresAt`, `revokedAt`, and `repla
 ## OAuth Subjects
 - `googleSub` (`google_sub`) and `appleSub` (`apple_sub`) are unique on `User`.
 - Users without a phone go through phone linking after OAuth login.
+
+## Changing Phone Numbers
+Phone updates create a `PhoneChangeChallenge` tied to `userId` instead of overwriting `phoneNumber` before OTP confirmation.
