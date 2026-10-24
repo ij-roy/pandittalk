@@ -1,0 +1,12 @@
+# Client Apps
+
+All three clients share the same backend API and Socket.IO `/chat` namespace.
+
+## Website (`pandittalk-website`)
+- Next.js 15.5, React 19, Tailwind v4, Framer Motion, Zod
+- Contract tests: `tsx --test tests/contracts/*.test.ts`
+- Browser + a11y suite: Playwright + `@axe-core/playwright`
+
+## Dashboard (`pandittalk-dashboard`)
+- Vite + React 19, React Router, Zustand, Axios, TipTap editor
+- Hosts both `/dashboard/*` (Pandit) and `/admin/*` (Admin)
