@@ -10,3 +10,7 @@ All three clients share the same backend API and Socket.IO `/chat` namespace.
 ## Dashboard (`pandittalk-dashboard`)
 - Vite + React 19, React Router, Zustand, Axios, TipTap editor
 - Hosts both `/dashboard/*` (Pandit) and `/admin/*` (Admin)
+
+## Mobile (`pandittalk-mobile`)
+- Expo SDK 54 (`expo-router`) + Zustand
+- Uses `react-native-webrtc` and `react-native-razorpay`, so it needs a custom Expo dev client (Expo Go won't work).
