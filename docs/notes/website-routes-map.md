@@ -6,3 +6,6 @@
 - `(journal)`: guidance articles
 - `(legal)`: terms & privacy
 - `api`: Next.js BFF proxy routes
+
+## Middleware & Proxy
+`src/middleware.ts` handles auth redirects; browser calls go through `/api/backend/*` or `NEXT_PUBLIC_API_BASE`.
