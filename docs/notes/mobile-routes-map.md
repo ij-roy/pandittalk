@@ -9,3 +9,7 @@
 - `(tabs)`: Consult, Experts, Guidance, Tools, Profile
 - `experts/`, `expert/`
 - `booking/`, `bookings/`, `session/`
+
+## Account & Content
+- `wallet/`, `articles/`, `guidance/`
+- `tools/`, `reports/`, `notifications/`, `settings/`
