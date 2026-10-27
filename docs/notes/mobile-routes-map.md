@@ -4,3 +4,8 @@
 - `_layout.tsx` - root layout & providers
 - `login.tsx`, `verify-otp.tsx`, `link-phone.tsx`, `profile-setup.tsx`
 - `legal-webview.tsx` - allowlisted legal viewer
+
+## Main Tabs & Sessions
+- `(tabs)`: Consult, Experts, Guidance, Tools, Profile
+- `experts/`, `expert/`
+- `booking/`, `bookings/`, `session/`
