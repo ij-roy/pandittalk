@@ -15,3 +15,7 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
 ## Startup & Logging
 - JSON logs capped at `10m` x `3` files per service.
 - `api` runs `prisma migrate deploy` on boot; `pandit-service` waits for `api` healthy.
+
+## Volume Cleanup
+- Base `down -v` deletes `media_data`, `caddy_data`, `caddy_config`.
+- Including `docker-compose.local.yml` also deletes local `postgres_data`, `redis_data`, `mongo_data`.
