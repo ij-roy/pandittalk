@@ -5,3 +5,11 @@ Supports instant **Chat Now** and scheduled `chat`, `audio`, and `video` session
 - Quotes & rules come from `/booking-catalog`.
 - Wallet checks and payment verification are idempotent.
 - Scheduled sessions refund if a pandit doesn't join within the window.
+
+## Consultation Topics
+1. Career & Business
+2. Love & Relationships
+3. Finance & Wealth
+4. Marriage & Family
+5. Health & Wellbeing
+6. Spiritual Protection (`spiritual_protection`)
