@@ -8,3 +8,6 @@ Clients hit one stable Worker hostname rather than raw backend origin URLs.
 
 ## Origin Parity
 All backend origins behind the Worker need the same commit, `JWT_SECRET`, `ALLOWED_ORIGINS`, and managed DB/Redis/Mongo/Cloudinary config.
+
+## Webhooks
+Point Razorpay webhooks at the Worker URL, never a single laptop tunnel.
