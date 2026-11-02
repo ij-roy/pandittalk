@@ -8,3 +8,6 @@
 ```powershell
 Invoke-WebRequest 'http://localhost:3001/socket.io/?EIO=4&transport=polling'
 ```
+
+## Catalog Sanity Check
+`GET /booking-catalog` should report `sessionModel: "legacy_timed"`, non-empty `scheduled.depths`, and both `audio` and `video` in `scheduled.formats`.
