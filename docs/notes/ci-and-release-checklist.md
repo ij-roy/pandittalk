@@ -6,3 +6,9 @@
 3. `dashboard` (lint, Vite build)
 4. `mobile` (Expo lint, typecheck, allowlist test, web export)
 5. `compose` (config check, image build, `/readiness`, Socket.IO, catalog)
+
+## ECS Deploy (`deploy-backend.yml`)
+Runs on pushes to `main` touching `pandittalk-backend/**` or the workflow file:
+- OIDC auth to AWS `ap-south-1`
+- Push image to ECR (`pandittalk-user-service`)
+- Run one-off `prisma migrate deploy` Fargate task, then update ECS service
