@@ -12,3 +12,6 @@ Runs on pushes to `main` touching `pandittalk-backend/**` or the workflow file:
 - OIDC auth to AWS `ap-south-1`
 - Push image to ECR (`pandittalk-user-service`)
 - Run one-off `prisma migrate deploy` Fargate task, then update ECS service
+
+## Secret Hygiene
+CI greps for `BEGIN [A-Z ]* PRIVATE KEY` and expects `.env` / `google-services.json` / `credentials.json` to stay untracked.
