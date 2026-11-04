@@ -14,3 +14,6 @@ For multi-replica fan-out, verify both `api` containers share the same Redis and
 
 ## Mobile WebRTC native module error
 If Metro complains about missing `react-native-webrtc` or `react-native-razorpay`, use the custom dev APK (`npm run android`) instead of Expo Go.
+
+## WebRTC ICE stuck
+Check `/sessions/audio/join` or `/video/join` returns `iceServers`, and enable Cloudflare TURN or `--profile webrtc` coturn on symmetric NATs.
