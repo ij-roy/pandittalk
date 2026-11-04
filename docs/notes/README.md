@@ -14,3 +14,8 @@ Quick working notes for local setup, service boundaries, and deployment checks a
 - [Mobile routes](./mobile-routes-map.md)
 - [Docker workflow](./local-docker-workflow.md)
 - [Booking lifecycle](./booking-lifecycle.md)
+- [Realtime chat & WebRTC](./realtime-chat-and-webrtc.md)
+- [Cloudflare Worker & tunnels](./cloudflare-and-tunnel-notes.md)
+- [API health & ops](./api-health-and-ops.md)
+- [CI & release checklist](./ci-and-release-checklist.md)
+- [Troubleshooting](./troubleshooting-playbook.md)
