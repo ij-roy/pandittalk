@@ -11,3 +11,6 @@ Check `REDIS_URL`, `DATABASE_URL`, and `MONGODB_URI` in `.env`.
 ## Socket.IO issues
 Test polling via `http://localhost:3001/socket.io/?EIO=4&transport=polling`.
 For multi-replica fan-out, verify both `api` containers share the same Redis and `JWT_SECRET`.
+
+## Mobile WebRTC native module error
+If Metro complains about missing `react-native-webrtc` or `react-native-razorpay`, use the custom dev APK (`npm run android`) instead of Expo Go.
