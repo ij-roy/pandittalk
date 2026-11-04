@@ -17,3 +17,6 @@ If Metro complains about missing `react-native-webrtc` or `react-native-razorpay
 
 ## WebRTC ICE stuck
 Check `/sessions/audio/join` or `/video/join` returns `iceServers`, and enable Cloudflare TURN or `--profile webrtc` coturn on symmetric NATs.
+
+## CORS / Cookie errors
+Verify caller origin is in `ALLOWED_ORIGINS` and `COOKIE_SECURE` matches HTTPS vs local HTTP.
