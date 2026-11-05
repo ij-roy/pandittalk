@@ -14,3 +14,5 @@ All three clients share the same backend API and Socket.IO `/chat` namespace.
 ## Mobile (`pandittalk-mobile`)
 - Expo SDK 54 (`expo-router`) + Zustand
 - Uses `react-native-webrtc` and `react-native-razorpay`, so it needs a custom Expo dev client (Expo Go won't work).
+
+- `npm run test:webview-allowlist` runs `lib/webviewAllowlist.test.ts` using Node's `--experimental-strip-types`.
