@@ -18,3 +18,5 @@ All three clients share the same backend API and Socket.IO `/chat` namespace.
 - `npm run test:webview-allowlist` runs `lib/webviewAllowlist.test.ts` using Node's `--experimental-strip-types`.
 
 - `npx expo export --platform web` verifies all 54 Expo Router routes compile cleanly.
+
+- Android release bundling uses `--max-workers 1` to avoid Metro OOM fork errors.
