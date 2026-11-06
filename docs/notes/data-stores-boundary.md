@@ -2,7 +2,7 @@
 
 - **PostgreSQL (Supabase)**: users, auth sessions, pandits, bookings, wallet, transactions, notifications, saved reports.
 - **Redis (Redis Cloud)**: cache, OTP state, rate limits, Socket.IO adapter, timer/notification locks.
-- **MongoDB (Atlas)**: chat messages only (`MONGODB_DATABASE=pandittalk`).
+- **MongoDB (Atlas)**: chat transcripts only (`MONGODB_DATABASE=pandittalk`) — no billing, wallet, or auth state.
 - **Cloudinary**: uploaded avatars and media.
 
 ## Local override (`docker-compose.local.yml`)
