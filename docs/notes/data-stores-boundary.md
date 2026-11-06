@@ -8,3 +8,6 @@
 ## Local override (`docker-compose.local.yml`)
 - Runs `postgres:16-alpine`, `redis:7-alpine`, and `mongo:7-jammy` locally.
 - Switches `AVATAR_STORAGE` to `local` (`/static/avatars`) and `OTP_SMS_PROVIDER` to `none`.
+
+## Key Prisma Relations on `User`
+`AuthSession`, `Pandit`, `Booking`, `Review`, `Transaction`, `Notification`, `SavedReport`, `SavedContext`, `FamilyMember`, `SupportRequest`, `NotificationPreference`, `PushDevice`, `PhoneChangeChallenge`, `UserPanditBlock`, `PanditFollow`.
