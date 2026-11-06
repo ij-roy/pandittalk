@@ -11,3 +11,6 @@
 
 ## Key Prisma Relations on `User`
 `AuthSession`, `Pandit`, `Booking`, `Review`, `Transaction`, `Notification`, `SavedReport`, `SavedContext`, `FamilyMember`, `SupportRequest`, `NotificationPreference`, `PushDevice`, `PhoneChangeChallenge`, `UserPanditBlock`, `PanditFollow`.
+
+## Redis Details
+Handles OTP TTLs, Socket.IO pub/sub (`@socket.io/redis-adapter`), distributed timer/notification locks, and rate limits.
