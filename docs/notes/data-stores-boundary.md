@@ -14,3 +14,6 @@
 
 ## Redis Details
 Handles OTP TTLs, Socket.IO pub/sub (`@socket.io/redis-adapter`), distributed timer/notification locks, and rate limits.
+
+## `Pandit` Model
+Optional 1:1 with `User` (`userId`); stores `name`, `headline`, `bio`, `specialty`, `languages[]`, `experience`, `pricePerSession`, `rating`, `totalReviews`, `isVerified`.
