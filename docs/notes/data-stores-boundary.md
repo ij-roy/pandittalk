@@ -17,3 +17,6 @@ Handles OTP TTLs, Socket.IO pub/sub (`@socket.io/redis-adapter`), distributed ti
 
 ## `Pandit` Model
 Optional 1:1 with `User` (`userId`); stores `name`, `headline`, `bio`, `specialty`, `languages[]`, `experience`, `pricePerSession`, `rating`, `totalReviews`, `isVerified`.
+
+## Currency Precision
+`User.walletBalance` is `Decimal(14, 2)` and `Pandit.pricePerSession` is `Decimal(10, 2)`.
