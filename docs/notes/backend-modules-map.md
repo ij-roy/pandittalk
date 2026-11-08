@@ -18,3 +18,6 @@ Notes on `pandittalk-backend/apps/user-service/src`:
 - `webrtc` (STUN/TURN session config)
 - `wallet` (balance & payment verification)
 - `articles`, `notifications`, `reports`, `tools`, `avatar`, `admin`
+
+## `pandit-service`
+Runs on internal port `3002` behind Caddy `/_internal/pandit` with its own unit spec and e2e Jest config.
