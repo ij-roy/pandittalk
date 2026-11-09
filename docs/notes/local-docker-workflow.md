@@ -19,3 +19,9 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
 ## Volume Cleanup
 - Base `down -v` deletes `media_data`, `caddy_data`, `caddy_config`.
 - Including `docker-compose.local.yml` also deletes local `postgres_data`, `redis_data`, `mongo_data`.
+
+## Seeding Local Demo Data
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.local.yml exec -T api node scripts/ensure-local-demo-data.cjs
+```
+Creates customer, pandit, admin (`+919999999996`), and confirmed chat/audio/video bookings.
