@@ -15,3 +15,9 @@ npm test -- --runInBand
 npm run typecheck
 npm run build
 ```
+
+## Helper Scripts
+- `reset:tool`
+- `ensure:app-review-demo`
+- `upload:pandit-portraits`
+- `reconcile:pandit-ids`
