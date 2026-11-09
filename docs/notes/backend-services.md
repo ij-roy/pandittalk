@@ -21,3 +21,6 @@ npm run build
 - `ensure:app-review-demo`
 - `upload:pandit-portraits`
 - `reconcile:pandit-ids`
+
+## Node Engine
+`package.json` requires `node >= 24 < 25` and `npm >= 10`.
