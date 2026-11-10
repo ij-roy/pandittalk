@@ -13,3 +13,6 @@ Supports instant **Chat Now** and scheduled `chat`, `audio`, and `video` session
 4. Marriage & Family
 5. Health & Wellbeing
 6. Spiritual Protection (`spiritual_protection`)
+
+## Featured Pandit Fallback
+Derived from live `/experts` data (preferring online & verified). Shows `Available now` only if `isOnline` is true, else `Available to book`.
