@@ -16,3 +16,6 @@ Supports instant **Chat Now** and scheduled `chat`, `audio`, and `video` session
 
 ## Featured Pandit Fallback
 Derived from live `/experts` data (preferring online & verified). Shows `Available now` only if `isOnline` is true, else `Available to book`.
+
+## Queue Timeout
+`CHAT_WAITING_TIMEOUT_MS` defaults to `600000` (10 minutes).
