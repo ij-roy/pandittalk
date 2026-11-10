@@ -20,3 +20,7 @@ All three clients share the same backend API and Socket.IO `/chat` namespace.
 - `npx expo export --platform web` verifies all 54 Expo Router routes compile cleanly.
 
 - Android release bundling uses `--max-workers 1` to avoid Metro OOM fork errors.
+
+## Navigation Parity
+Primary tabs: `Consult`, `Experts`, `Guidance`, `Tools`, `Profile`.
+Secondary items (`Wallet`, `Sessions`, `Reports`, `Notifications`, `Articles`, `Settings`) live under Profile/menu.
