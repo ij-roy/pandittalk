@@ -22,3 +22,9 @@ Push-Location pandittalk-website
 npm test; npm run test:ui; npm run lint; npm run build
 Pop-Location
 ```
+
+## Replica Smoke
+```powershell
+docker compose up -d --scale api=2 --no-recreate api proxy
+Push-Location pandittalk-website; npm run test:local-replica; npm run test:local-api; Pop-Location
+```
