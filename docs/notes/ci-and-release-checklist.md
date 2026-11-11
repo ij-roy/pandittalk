@@ -15,3 +15,10 @@ Runs on pushes to `main` touching `pandittalk-backend/**` or the workflow file:
 
 ## Secret Hygiene
 CI greps for `BEGIN [A-Z ]* PRIVATE KEY` and expects `.env` / `google-services.json` / `credentials.json` to stay untracked.
+
+## Website Commands
+```powershell
+Push-Location pandittalk-website
+npm test; npm run test:ui; npm run lint; npm run build
+Pop-Location
+```
