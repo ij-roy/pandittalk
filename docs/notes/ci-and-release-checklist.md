@@ -28,3 +28,10 @@ Pop-Location
 docker compose up -d --scale api=2 --no-recreate api proxy
 Push-Location pandittalk-website; npm run test:local-replica; npm run test:local-api; Pop-Location
 ```
+
+## Mobile Commands
+```powershell
+Push-Location pandittalk-mobile
+npm run lint; npm run typecheck; npm run test:webview-allowlist; npx expo export --platform web
+Pop-Location
+```
