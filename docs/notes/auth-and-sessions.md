@@ -30,3 +30,6 @@ Phone updates create a `PhoneChangeChallenge` tied to `userId` instead of overwr
 ## CORS & Cookies
 - `ALLOWED_ORIGINS`: comma-separated web/dashboard origins.
 - `COOKIE_SECURE`: `true` over HTTPS, `false` only for local HTTP Compose.
+
+## Social Consent UX
+Google/Apple buttons stay clickable without consent checked — clicking focuses the checkbox with feedback; unconfigured providers show a clear message.
