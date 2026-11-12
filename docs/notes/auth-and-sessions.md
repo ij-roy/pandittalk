@@ -38,3 +38,6 @@ Google/Apple buttons stay clickable without consent checked — clicking focuses
 - `ADMIN`: `/admin` routes and management APIs
 - `PANDIT`: `/dashboard` practitioner workspace
 - `CUSTOMER`: receives `403` on admin APIs
+
+## Legal Links
+Terms and Privacy open in `(legal)` on web and `legal-webview.tsx` on mobile without clearing form state.
