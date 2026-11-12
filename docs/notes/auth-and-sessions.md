@@ -33,3 +33,8 @@ Phone updates create a `PhoneChangeChallenge` tied to `userId` instead of overwr
 
 ## Social Consent UX
 Google/Apple buttons stay clickable without consent checked — clicking focuses the checkbox with feedback; unconfigured providers show a clear message.
+
+## Role Guards
+- `ADMIN`: `/admin` routes and management APIs
+- `PANDIT`: `/dashboard` practitioner workspace
+- `CUSTOMER`: receives `403` on admin APIs
