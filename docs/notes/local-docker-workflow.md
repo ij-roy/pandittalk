@@ -36,3 +36,6 @@ Creates customer, pandit, admin (`+919999999996`), and confirmed chat/audio/vide
 | Expo Metro | 8081 |
 | Worker local | 8787 |
 | Coturn | 3478 |
+
+## Caddy Config
+Uses `lb_policy random`, `health_uri /`, `health_interval 5s`, `health_timeout 2s`, and `encode gzip`.
