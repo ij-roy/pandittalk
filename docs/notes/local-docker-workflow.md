@@ -25,3 +25,14 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
 docker compose -f docker-compose.yml -f docker-compose.local.yml exec -T api node scripts/ensure-local-demo-data.cjs
 ```
 Creates customer, pandit, admin (`+919999999996`), and confirmed chat/audio/video bookings.
+
+## Dev Ports
+| Service | Port |
+| --- | --- |
+| Website | 3000 |
+| API / Caddy | 3001 |
+| Pandit service | 3002 |
+| Dashboard | 5173 |
+| Expo Metro | 8081 |
+| Worker local | 8787 |
+| Coturn | 3478 |
