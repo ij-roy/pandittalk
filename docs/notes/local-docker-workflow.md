@@ -39,3 +39,6 @@ Creates customer, pandit, admin (`+919999999996`), and confirmed chat/audio/vide
 
 ## Caddy Config
 Uses `lb_policy random`, `health_uri /`, `health_interval 5s`, `health_timeout 2s`, and `encode gzip`.
+
+## Container Entrypoint
+Builds from `./pandittalk-backend/Dockerfile` and runs `prisma migrate deploy` before `node dist/apps/user-service/main.js`.
