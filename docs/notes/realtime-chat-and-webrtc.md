@@ -11,3 +11,6 @@
 ## TURN Relay
 - Prod: Cloudflare Realtime TURN (`CLOUDFLARE_TURN_KEY_ID` / `CLOUDFLARE_TURN_API_TOKEN`).
 - Local: `docker compose --profile webrtc up -d turn` (`coturn/coturn:4.6` on port `3478`).
+
+## Browser Tests
+Playwright uses fake Chromium media streams to test offer/answer, ICE, remote tracks, mute/camera, and hangup. Real devices need HTTPS/WSS outside localhost.
