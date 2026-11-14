@@ -14,3 +14,6 @@
 
 ## Browser Tests
 Playwright uses fake Chromium media streams to test offer/answer, ICE, remote tracks, mute/camera, and hangup. Real devices need HTTPS/WSS outside localhost.
+
+## Media UI States
+Waiting room, mic/camera permission denial, reconnecting, mute/video toggle, and call-end states.
