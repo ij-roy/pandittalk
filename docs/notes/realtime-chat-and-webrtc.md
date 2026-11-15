@@ -17,3 +17,6 @@ Playwright uses fake Chromium media streams to test offer/answer, ICE, remote tr
 
 ## Media UI States
 Waiting room, mic/camera permission denial, reconnecting, mute/video toggle, and call-end states.
+
+## Mobile Audio Routing
+Mobile pairs `react-native-webrtc` with `react-native-incall-manager` and `expo-keep-awake`.
