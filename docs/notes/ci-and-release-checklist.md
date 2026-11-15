@@ -35,3 +35,8 @@ Push-Location pandittalk-mobile
 npm run lint; npm run typecheck; npm run test:webview-allowlist; npx expo export --platform web
 Pop-Location
 ```
+
+## Dashboard Commands
+```powershell
+Push-Location pandittalk-dashboard; npm run lint; npm run build; Pop-Location
+```
