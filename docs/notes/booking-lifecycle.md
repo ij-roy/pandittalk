@@ -25,3 +25,6 @@ Queue wait time and lifecycle status come from backend responses rather than cli
 
 ## No-Show Refunds
 Scheduled sessions where the pandit doesn't join reconcile back to the customer's wallet idempotently.
+
+## Payment Availability
+Clients check backend payment availability before enabling wallet or gateway checkout.
