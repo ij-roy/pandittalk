@@ -22,3 +22,6 @@ Derived from live `/experts` data (preferring online & verified). Shows `Availab
 
 ## Chat Now Queue
 Queue wait time and lifecycle status come from backend responses rather than client-side countdown guesses.
+
+## No-Show Refunds
+Scheduled sessions where the pandit doesn't join reconcile back to the customer's wallet idempotently.
