@@ -19,3 +19,6 @@ Derived from live `/experts` data (preferring online & verified). Shows `Availab
 
 ## Queue Timeout
 `CHAT_WAITING_TIMEOUT_MS` defaults to `600000` (10 minutes).
+
+## Chat Now Queue
+Queue wait time and lifecycle status come from backend responses rather than client-side countdown guesses.
