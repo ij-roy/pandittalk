@@ -2,8 +2,8 @@
 
 Clients hit one stable Worker hostname rather than raw backend origin URLs.
 
-- `infra/cloudflare-worker/src/index.mjs` reads `backends_config` from `PANDITTALK_BACKEND_CONFIG` KV.
-- Cron probes `/readiness` and writes `backends_status`.
+- `infra/cloudflare-worker/src/index.mjs` reads ordered origin URLs from `backends_config` in `PANDITTALK_BACKEND_CONFIG` KV.
+- Scheduled cron probes `/readiness` and persists health status under `backends_status`.
 - Preserves `/socket.io/` query strings and `Upgrade`/`Connection` headers.
 
 ## Origin Parity
