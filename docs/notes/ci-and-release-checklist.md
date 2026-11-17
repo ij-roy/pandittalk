@@ -40,3 +40,6 @@ Pop-Location
 ```powershell
 Push-Location pandittalk-dashboard; npm run lint; npm run build; Pop-Location
 ```
+
+## Ubuntu 24.04 Pin
+`website` CI job stays on `ubuntu-24.04` because Playwright 1.63's font deps break on `ubuntu-latest` (26.04).
