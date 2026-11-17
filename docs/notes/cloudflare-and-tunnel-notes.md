@@ -11,3 +11,6 @@ All backend origins behind the Worker need the same commit, `JWT_SECRET`, `ALLOW
 
 ## Webhooks
 Point Razorpay webhooks at the Worker URL, never a single laptop tunnel.
+
+## Physical Devices
+Set `EXPO_PUBLIC_API_BASE` to the HTTPS tunnel/Worker URL and pass `--tunnel` to Metro when testing on a real phone.
