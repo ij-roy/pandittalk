@@ -24,3 +24,6 @@ All three clients share the same backend API and Socket.IO `/chat` namespace.
 ## Navigation Parity
 Primary tabs: `Consult`, `Experts`, `Guidance`, `Tools`, `Profile`.
 Secondary items (`Wallet`, `Sessions`, `Reports`, `Notifications`, `Articles`, `Settings`) live under Profile/menu.
+
+## Latest Feed Styling
+Square flush images with author header above and read-time/category crossfade below `Self-service tools`.
