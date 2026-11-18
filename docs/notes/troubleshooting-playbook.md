@@ -20,3 +20,8 @@ Check `/sessions/audio/join` or `/video/join` returns `iceServers`, and enable C
 
 ## CORS / Cookie errors
 Verify caller origin is in `ALLOWED_ORIGINS` and `COOKIE_SECURE` matches HTTPS vs local HTTP.
+
+## Schema drift
+```powershell
+docker compose exec -T api npx prisma migrate deploy --schema apps/user-service/prisma/schema.prisma
+```
