@@ -22,7 +22,7 @@ All three clients share the same backend API and Socket.IO `/chat` namespace.
 - Android release bundling uses `--max-workers 1` to avoid Metro OOM fork errors.
 
 ## Navigation Parity
-Primary tabs: `Consult`, `Experts`, `Guidance`, `Tools`, `Profile`.
+Primary signed-in destinations (web mobile width & app): `Consult`, `Experts`, `Guidance`, `Tools`, `Profile`.
 Secondary items (`Wallet`, `Sessions`, `Reports`, `Notifications`, `Articles`, `Settings`) live under Profile/menu.
 
 ## Latest Feed Styling
