@@ -25,3 +25,10 @@ Verify caller origin is in `ALLOWED_ORIGINS` and `COOKIE_SECURE` matches HTTPS v
 ```powershell
 docker compose exec -T api npx prisma migrate deploy --schema apps/user-service/prisma/schema.prisma
 ```
+
+## Quick Endpoints
+| Path | Check |
+| --- | --- |
+| `GET /` | Liveness |
+| `GET /readiness` | Postgres + Redis + Mongo |
+| `GET /booking-catalog` | Active `legacy_timed` catalog |
