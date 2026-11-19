@@ -42,3 +42,6 @@ Uses `lb_policy random`, `health_uri /`, `health_interval 5s`, `health_timeout 2
 
 ## Container Entrypoint
 Builds from `./pandittalk-backend/Dockerfile` and runs `prisma migrate deploy` before `node dist/apps/user-service/main.js`.
+
+## PaaS Port Binding
+Services prefer platform `PORT` env var on Render before falling back to `3001` / `3002`.
