@@ -20,3 +20,7 @@ Waiting room, mic/camera permission denial, reconnecting, mute/video toggle, and
 
 ## Mobile Audio Routing
 Mobile pairs `react-native-webrtc` with `react-native-incall-manager` and `expo-keep-awake`.
+
+## Before Media Testing
+1. Confirm TCP/UDP `3478` is reachable if using Coturn.
+2. Confirm Cloudflare TURN credentials are present if using managed TURN.
