@@ -20,3 +20,7 @@ Optional 1:1 with `User` (`userId`); stores `name`, `headline`, `bio`, `specialt
 
 ## Currency Precision
 `User.walletBalance` is `Decimal(14, 2)` and `Pandit.pricePerSession` is `Decimal(10, 2)`.
+
+## Connection Hardening
+- Separate pooled `DATABASE_URL` from direct `DIRECT_URL` for Prisma migrations.
+- Keep pool sizes bounded on Render/multi-replica hosts and verify `/readiness` + `ALLOW_TEST_OTP=false` before demos.
