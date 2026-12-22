@@ -33,6 +33,7 @@ import { PanditQueueService } from './pandit-queue.service';
 import { publicReviewWhere } from '../experts/public-reviews';
 import { isAtLeastAge, MINIMUM_ACCOUNT_AGE } from '../lib/age';
 import { isPanditPresent } from '../experts/presence-fresh';
+import { ExpertsService } from '../experts/experts.service';
 import {
   BOOKING_CATALOG,
   calculateBookingQuote,
@@ -212,6 +213,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
 
   constructor(
     private readonly prisma: PrismaService,
+    private readonly expertsService: ExpertsService,
     private readonly panditAvailability: PanditAvailabilityService,
     private readonly panditQueue: PanditQueueService,
     @Inject(forwardRef(() => ChatGateway))
@@ -343,6 +345,25 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     const coinsDeducted = quote.coinsDeducted;
     const durationMinutes = quote.durationMinutes;
 
+    const dateYmd = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(startTime);
+    const availableStarts = await this.expertsService.computeAvailableSlots(
+      panditId,
+      dateYmd,
+      durationMinutes,
+    );
+    if (!availableStarts.includes(startTime.toISOString())) {
+      throw new ConflictException({
+        code: 'SLOT_UNAVAILABLE',
+        message:
+          'That scheduled time is no longer available. Please choose another time.',
+      });
+    }
+
     const endTime = new Date(startTime.getTime() + durationMinutes * 60 * 1000);
 
     const bufferEndTime = new Date(
@@ -374,7 +395,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
 
           startTime: { lt: bufferEndTime },
 
-          endTime: { gt: startTime },
+          bufferEndTime: { gt: startTime },
         },
       });
 

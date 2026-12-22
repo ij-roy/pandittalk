@@ -2,17 +2,7 @@ const PREFS_KEY = 'pt-workspace-prefs-v1';
 
 export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 
-export type DayHours = {
-  enabled: boolean;
-  start: string;
-  end: string;
-};
-
 export type WorkspacePrefs = {
-  hours: Record<DayKey, DayHours>;
-  bufferMinutes: number;
-  awayFrom: string;
-  awayTo: string;
   reminderLeadMinutes: number;
   theme: 'light' | 'dark';
   onlineStartedAt: number | null;
@@ -23,38 +13,18 @@ export type WorkspacePrefs = {
   noShowBookingIds: string[];
 };
 
-const DEFAULT_HOURS: DayHours = {
-  enabled: true,
-  start: '09:00',
-  end: '18:00',
-};
-
-export const DAY_LABELS: { key: DayKey; label: string }[] = [
-  { key: 'mon', label: 'Monday' },
-  { key: 'tue', label: 'Tuesday' },
-  { key: 'wed', label: 'Wednesday' },
-  { key: 'thu', label: 'Thursday' },
-  { key: 'fri', label: 'Friday' },
-  { key: 'sat', label: 'Saturday' },
-  { key: 'sun', label: 'Sunday' },
+export const DAY_LABELS: { key: DayKey; label: string; dayOfWeek: number }[] = [
+  { key: 'mon', label: 'Monday', dayOfWeek: 1 },
+  { key: 'tue', label: 'Tuesday', dayOfWeek: 2 },
+  { key: 'wed', label: 'Wednesday', dayOfWeek: 3 },
+  { key: 'thu', label: 'Thursday', dayOfWeek: 4 },
+  { key: 'fri', label: 'Friday', dayOfWeek: 5 },
+  { key: 'sat', label: 'Saturday', dayOfWeek: 6 },
+  { key: 'sun', label: 'Sunday', dayOfWeek: 0 },
 ];
 
 function defaultPrefs(): WorkspacePrefs {
-  const hours = Object.fromEntries(
-    DAY_LABELS.map(({ key }) => [
-      key,
-      {
-        ...DEFAULT_HOURS,
-        enabled: key !== 'sun',
-      },
-    ]),
-  ) as Record<DayKey, DayHours>;
-
   return {
-    hours,
-    bufferMinutes: 10,
-    awayFrom: '',
-    awayTo: '',
     reminderLeadMinutes: 10,
     theme: 'light',
     onlineStartedAt: null,

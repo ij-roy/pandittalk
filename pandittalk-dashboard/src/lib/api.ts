@@ -4,6 +4,7 @@ import type {
   BookingUserDetails,
   CurrentUser,
   PanditMe,
+  PanditWeeklyAvailability,
   VerifyOtpResponse,
 } from "../types";
 import { getStoredToken, usePanditStore } from "../store/usePanditStore";
@@ -186,6 +187,23 @@ export async function verifyOtp(
 
 export async function fetchPanditMe(): Promise<PanditMe> {
   const { data } = await api.get<PanditMe>("/experts/me");
+  return data;
+}
+
+export async function fetchPanditWeeklyAvailability(): Promise<PanditWeeklyAvailability> {
+  const { data } = await api.get<PanditWeeklyAvailability>(
+    '/experts/me/availability',
+  );
+  return data;
+}
+
+export async function savePanditWeeklyAvailability(
+  availability: PanditWeeklyAvailability,
+): Promise<PanditWeeklyAvailability> {
+  const { data } = await api.put<PanditWeeklyAvailability>(
+    '/experts/me/availability',
+    availability,
+  );
   return data;
 }
 
