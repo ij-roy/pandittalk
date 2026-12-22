@@ -101,6 +101,25 @@
   gap: 0.55rem;
 }
 
+.availabilityActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.availabilityError {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  color: var(--danger, #a33a2c);
+  font-size: 0.88rem;
+}
+
 .hourRow {
   display: grid;
   grid-template-columns: minmax(7rem, 1.2fr) 1fr auto 1fr;
@@ -141,12 +160,6 @@
   font-weight: 700;
   color: var(--text-muted);
   margin-top: 0.75rem;
-}
-
-.awayRow {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
 }
 
 .checkRow {
@@ -207,7 +220,4 @@
     display: none;
   }
 
-  .awayRow {
-    grid-template-columns: 1fr;
-  }
 }

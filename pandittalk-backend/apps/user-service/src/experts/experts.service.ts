@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -12,6 +13,8 @@ import {
 import type { ListExpertsQueryDto } from './dto/list-experts-query.dto';
 import { publicReviewWhere, publicReviewerFirstName } from './public-reviews';
 import { isPanditPresent } from './presence-fresh';
+import { BOOKING_CATALOG } from '../bookings/booking-catalog';
+import type { WeeklyAvailabilityDayDto } from './dto/update-weekly-availability.dto';
 
 export interface Expert {
   id: string;
@@ -38,6 +41,17 @@ export interface PanditMe {
   name: string;
   specialty: string;
   isOnline: boolean;
+}
+
+export interface WeeklyAvailabilityDay {
+  dayOfWeek: number;
+  enabled: boolean;
+  start: string;
+  end: string;
+}
+
+export interface PanditWeeklyAvailability {
+  days: WeeklyAvailabilityDay[];
 }
 
 export interface ExpertListItem extends Expert {
@@ -182,7 +196,7 @@ function rangesOverlap(
 }
 
 const SLOT_STEP_MINUTES = 15;
-const BOOKING_BUFFER_MINUTES = 5;
+const BOOKING_BUFFER_MINUTES = BOOKING_CATALOG.scheduled.bufferMinutes;
 const DEFAULT_LIST_DURATION_MINUTES = 25;
 /** Matches bookings.service: DEPTH_PRICES.standard + FORMAT_SURCHARGE.chat */
 const PUBLIC_STANDARD_CHAT_PRICE = 251;
@@ -251,6 +265,95 @@ export class ExpertsService {
       specialty: pandit.specialty,
       isOnline: isPanditPresent(pandit),
     };
+  }
+
+  async getMyWeeklyAvailability(
+    userId: string,
+  ): Promise<PanditWeeklyAvailability> {
+    const pandit = await this.prisma.pandit.findUnique({
+      where: { userId },
+      select: { id: true },
+    });
+
+    if (!pandit) {
+      throw new NotFoundException(
+        'No pandit profile linked to this user account',
+      );
+    }
+
+    const windows = await this.prisma.panditAvailability.findMany({
+      where: { panditId: pandit.id },
+      orderBy: [{ dayOfWeek: 'asc' }, { isActive: 'desc' }],
+    });
+    const byDay = new Map<number, (typeof windows)[number]>();
+
+    for (const window of windows) {
+      if (!byDay.has(window.dayOfWeek)) {
+        byDay.set(window.dayOfWeek, window);
+      }
+    }
+
+    return {
+      days: Array.from({ length: 7 }, (_, dayOfWeek) => {
+        const window = byDay.get(dayOfWeek);
+        return {
+          dayOfWeek,
+          enabled: window?.isActive ?? false,
+          start: window?.windowStart ?? '09:00',
+          end: window?.windowEnd ?? '18:00',
+        };
+      }),
+    };
+  }
+
+  async updateMyWeeklyAvailability(
+    userId: string,
+    days: WeeklyAvailabilityDayDto[],
+  ): Promise<PanditWeeklyAvailability> {
+    const pandit = await this.prisma.pandit.findUnique({
+      where: { userId },
+      select: { id: true },
+    });
+
+    if (!pandit) {
+      throw new NotFoundException(
+        'No pandit profile linked to this user account',
+      );
+    }
+
+    if (
+      days.length !== 7 ||
+      new Set(days.map((day) => day.dayOfWeek)).size !== 7
+    ) {
+      throw new BadRequestException(
+        'Availability must include exactly one entry for every day of the week',
+      );
+    }
+
+    for (const day of days) {
+      if (day.enabled && day.start >= day.end) {
+        throw new BadRequestException(
+          'The end time must be later than the start time for each enabled day',
+        );
+      }
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.panditAvailability.deleteMany({
+        where: { panditId: pandit.id },
+      });
+      await tx.panditAvailability.createMany({
+        data: days.map((day) => ({
+          panditId: pandit.id,
+          dayOfWeek: day.dayOfWeek,
+          windowStart: day.start,
+          windowEnd: day.end,
+          isActive: day.enabled,
+        })),
+      });
+    });
+
+    return this.getMyWeeklyAvailability(userId);
   }
 
   async findAll(query: ListExpertsQueryDto = {}): Promise<ExpertListItem[]> {
@@ -481,7 +584,6 @@ export class ExpertsService {
       cursor += stepMs
     ) {
       const startTime = new Date(cursor);
-      const sessionEnd = new Date(cursor + durationMs);
       const slotBufferEnd = new Date(cursor + durationMs + bufferMs);
 
       if (slotBufferEnd > windowEndAt) {
@@ -495,7 +597,7 @@ export class ExpertsService {
       const blocked = bookings.some((booking) =>
         rangesOverlap(
           startTime,
-          sessionEnd,
+          slotBufferEnd,
           booking.startTime,
           booking.bufferEndTime,
         ),

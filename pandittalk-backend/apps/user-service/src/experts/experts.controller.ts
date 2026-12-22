@@ -17,11 +17,13 @@ import type {
   ExpertListItem,
   PanditMe,
   PanditPresence,
+  PanditWeeklyAvailability,
   SlotWithStatus,
 } from './experts.service';
 import { ExpertsService } from './experts.service';
 import { ListExpertsQueryDto } from './dto/list-experts-query.dto';
 import { UpdatePresenceDto } from './dto/update-presence.dto';
+import { UpdateWeeklyAvailabilityDto } from './dto/update-weekly-availability.dto';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -38,6 +40,23 @@ export class ExpertsController {
   @UseGuards(JwtAuthGuard)
   findMe(@CurrentUser('sub') userId: string): Promise<PanditMe> {
     return this.expertsService.findByUserId(userId);
+  }
+
+  @Get('me/availability')
+  @UseGuards(JwtAuthGuard)
+  getMyAvailability(
+    @CurrentUser('sub') userId: string,
+  ): Promise<PanditWeeklyAvailability> {
+    return this.expertsService.getMyWeeklyAvailability(userId);
+  }
+
+  @Put('me/availability')
+  @UseGuards(JwtAuthGuard)
+  updateMyAvailability(
+    @CurrentUser('sub') userId: string,
+    @Body() dto: UpdateWeeklyAvailabilityDto,
+  ): Promise<PanditWeeklyAvailability> {
+    return this.expertsService.updateMyWeeklyAvailability(userId, dto.days);
   }
 
   @Get('following')

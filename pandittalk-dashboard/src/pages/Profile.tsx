@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppShell } from '../components/AppShell';
 import { usePanditStore } from '../store/usePanditStore';
+import {
+  fetchPanditWeeklyAvailability,
+  savePanditWeeklyAvailability,
+} from '../lib/api';
 import {
   applyTheme,
   DAY_LABELS,
@@ -9,9 +13,12 @@ import {
   loadWorkspacePrefs,
   saveWorkspacePrefs,
   tickOnlineSeconds,
-  type DayKey,
   type WorkspacePrefs,
 } from '../lib/workspacePrefs';
+import type {
+  PanditWeeklyAvailability,
+  PanditWeeklyAvailabilityDay,
+} from '../types';
 import { getISTYmd } from '../lib/format';
 import styles from './Profile.module.css';
 
@@ -21,6 +28,12 @@ export function Profile() {
   const panditId = usePanditStore((s) => s.panditId);
   const [prefs, setPrefs] = useState<WorkspacePrefs>(() => loadWorkspacePrefs());
   const [savedFlash, setSavedFlash] = useState(false);
+  const [availability, setAvailability] =
+    useState<PanditWeeklyAvailability | null>(null);
+  const [availabilityLoading, setAvailabilityLoading] = useState(true);
+  const [availabilitySaving, setAvailabilitySaving] = useState(false);
+  const [availabilityError, setAvailabilityError] = useState('');
+  const [availabilitySaved, setAvailabilitySaved] = useState(false);
 
   useEffect(() => {
     applyTheme(prefs.theme);
@@ -54,20 +67,53 @@ export function Profile() {
     });
   }
 
-  function updateDay(key: DayKey, patch: Partial<WorkspacePrefs['hours'][DayKey]>) {
-    setPrefs((prev) => {
-      const next = {
-        ...prev,
-        hours: {
-          ...prev.hours,
-          [key]: { ...prev.hours[key], ...patch },
-        },
-      };
-      saveWorkspacePrefs(next);
-      setSavedFlash(true);
-      window.setTimeout(() => setSavedFlash(false), 1200);
-      return next;
-    });
+  const loadAvailability = useCallback(async () => {
+    setAvailabilityLoading(true);
+    setAvailabilityError('');
+    try {
+      setAvailability(await fetchPanditWeeklyAvailability());
+    } catch {
+      setAvailabilityError('Could not load your booking hours. Please try again.');
+    } finally {
+      setAvailabilityLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadAvailability();
+  }, [loadAvailability]);
+
+  function updateAvailabilityDay(
+    dayOfWeek: number,
+    patch: Partial<PanditWeeklyAvailabilityDay>,
+  ) {
+    setAvailability((current) =>
+      current
+        ? {
+            days: current.days.map((day) =>
+              day.dayOfWeek === dayOfWeek ? { ...day, ...patch } : day,
+            ),
+          }
+        : current,
+    );
+    setAvailabilitySaved(false);
+  }
+
+  async function saveAvailability() {
+    if (!availability) return;
+    setAvailabilitySaving(true);
+    setAvailabilityError('');
+    setAvailabilitySaved(false);
+    try {
+      setAvailability(await savePanditWeeklyAvailability(availability));
+      setAvailabilitySaved(true);
+    } catch {
+      setAvailabilityError(
+        'Could not save your booking hours. Check enabled days and try again.',
+      );
+    } finally {
+      setAvailabilitySaving(false);
+    }
   }
 
   return (
@@ -77,8 +123,8 @@ export function Profile() {
           <div>
             <h1 className={styles.title}>Profile &amp; availability</h1>
             <p className={styles.subtitle}>
-              Shape how you show up for seekers. Hours stay on this device until
-              server sync ships.
+              Shape how you show up for seekers and set the hours customers can
+              book.
             </p>
           </div>
           {savedFlash ? <p className={styles.saved}>Saved</p> : null}
@@ -94,7 +140,7 @@ export function Profile() {
             <div>
               <dt>Status</dt>
               <dd className={isOnline ? styles.online : styles.offline}>
-                {isOnline ? 'Online for bookings' : 'Offline'}
+                {isOnline ? 'Online for Chat Now' : 'Offline'}
               </dd>
             </div>
             <div>
@@ -116,84 +162,100 @@ export function Profile() {
         </section>
 
         <section className={styles.card}>
-          <h2 className={styles.cardTitle}>Weekly hours</h2>
+          <h2 className={styles.cardTitle}>Booking availability</h2>
           <p className={styles.hint}>
-            Set the windows you intend to take sessions — like Acuity availability.
+            Set the recurring hours customers can book. Times use India Standard
+            Time (IST). The schedule is saved to PanditTalk.
           </p>
-          <div className={styles.hoursList}>
-            {DAY_LABELS.map(({ key, label }) => {
-              const day = prefs.hours[key];
-              return (
-                <div key={key} className={styles.hourRow}>
-                  <label className={styles.dayToggle}>
-                    <input
-                      type="checkbox"
-                      checked={day.enabled}
-                      onChange={(e) =>
-                        updateDay(key, { enabled: e.target.checked })
-                      }
-                    />
-                    <span>{label}</span>
-                  </label>
-                  <input
-                    type="time"
-                    className={styles.time}
-                    value={day.start}
-                    disabled={!day.enabled}
-                    onChange={(e) => updateDay(key, { start: e.target.value })}
-                  />
-                  <span className={styles.to}>to</span>
-                  <input
-                    type="time"
-                    className={styles.time}
-                    value={day.end}
-                    disabled={!day.enabled}
-                    onChange={(e) => updateDay(key, { end: e.target.value })}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className={styles.card}>
-          <h2 className={styles.cardTitle}>Buffers &amp; time away</h2>
-          <label className={styles.fieldLabel}>
-            Buffer after each session
-            <select
-              className={styles.select}
-              value={prefs.bufferMinutes}
-              onChange={(e) =>
-                updatePrefs({ bufferMinutes: Number(e.target.value) })
-              }
-            >
-              {[0, 5, 10, 15, 20, 30].map((m) => (
-                <option key={m} value={m}>
-                  {m === 0 ? 'No buffer' : `${m} minutes`}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className={styles.awayRow}>
-            <label className={styles.fieldLabel}>
-              Away from
-              <input
-                type="date"
-                className={styles.select}
-                value={prefs.awayFrom}
-                onChange={(e) => updatePrefs({ awayFrom: e.target.value })}
-              />
-            </label>
-            <label className={styles.fieldLabel}>
-              Away until
-              <input
-                type="date"
-                className={styles.select}
-                value={prefs.awayTo}
-                onChange={(e) => updatePrefs({ awayTo: e.target.value })}
-              />
-            </label>
-          </div>
+          {availabilityLoading ? (
+            <p className={styles.hint} role="status">Loading saved hours…</p>
+          ) : availability ? (
+            <>
+              <div className={styles.hoursList}>
+                {DAY_LABELS.map(({ label, dayOfWeek }) => {
+                  const day = availability.days.find(
+                    (item) => item.dayOfWeek === dayOfWeek,
+                  );
+                  if (!day) return null;
+                  return (
+                    <div key={dayOfWeek} className={styles.hourRow}>
+                      <label className={styles.dayToggle}>
+                        <input
+                          type="checkbox"
+                          checked={day.enabled}
+                          disabled={availabilitySaving}
+                          onChange={(e) =>
+                            updateAvailabilityDay(dayOfWeek, {
+                              enabled: e.target.checked,
+                            })
+                          }
+                        />
+                        <span>{label}</span>
+                      </label>
+                      <input
+                        type="time"
+                        className={styles.time}
+                        aria-label={`${label} start time`}
+                        value={day.start}
+                        disabled={!day.enabled || availabilitySaving}
+                        onChange={(e) =>
+                          updateAvailabilityDay(dayOfWeek, {
+                            start: e.target.value,
+                          })
+                        }
+                      />
+                      <span className={styles.to}>to</span>
+                      <input
+                        type="time"
+                        className={styles.time}
+                        aria-label={`${label} end time`}
+                        value={day.end}
+                        disabled={!day.enabled || availabilitySaving}
+                        onChange={(e) =>
+                          updateAvailabilityDay(dayOfWeek, {
+                            end: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+              <p className={styles.hint}>
+                Scheduled sessions include the platform’s 5-minute gap after each
+                booking. Your Online status separately controls live Chat Now.
+              </p>
+              <div className={styles.availabilityActions}>
+                <button
+                  type="button"
+                  className="btn btnPrimary"
+                  disabled={availabilitySaving}
+                  onClick={() => void saveAvailability()}
+                >
+                  {availabilitySaving ? 'Saving…' : 'Save booking hours'}
+                </button>
+                {availabilitySaved ? (
+                  <span className={styles.saved} role="status">
+                    Saved for customers
+                  </span>
+                ) : null}
+              </div>
+            </>
+          ) : null}
+          {availabilityError ? (
+            <div className={styles.availabilityError} role="alert">
+              <span>{availabilityError}</span>
+              {!availability && !availabilityLoading ? (
+                <button
+                  type="button"
+                  className="btn btnSecondary"
+                  onClick={() => void loadAvailability()}
+                >
+                  Try again
+                </button>
+              ) : null}
+            </div>
+          ) : null}
         </section>
 
         <section className={styles.card}>

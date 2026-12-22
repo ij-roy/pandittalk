@@ -140,3 +140,15 @@ Each entry should record:
 - Decision: Keep Prisma migrations on `DIRECT_URL`, but normalize Supabase pooler `DATABASE_URL` at runtime to transaction mode on port 6543 with `connection_limit=1` and `pgbouncer=true`; set Render's runtime `DATABASE_URL` to the matching pooler parameters.
 - Why: The failed Render deployment hit Supabase session-mode capacity (`EMAXCONNSESSION`) while Prisma requested a larger dedicated-session pool. Transaction pooling with one Prisma connection fits the managed database limit without changing application behavior.
 - Impact: The Render deployment `dep-dc0q4d6c6qcc73f4cdk0` is live and its `/readiness` endpoint reports PostgreSQL, Redis, and MongoDB ready. Local non-Supabase database URLs remain unchanged.
+
+## 2026-12-23 — Persist Pandit weekly booking availability in the backend
+
+- Decision: Make the Pandit dashboard's weekly schedule load from and save to authenticated `GET/PUT /experts/me/availability` endpoints. The API stores one enabled or disabled window for each weekday, and customer slot generation uses those saved windows. Keep the existing five-minute scheduled-booking buffer as a backend catalog rule and remove the dashboard's local-only buffer and time-away controls.
+- Why: Browser-only hours never reached the customer booking service, so Pandits could appear online while having no bookable scheduled times. The buffer selector and time-away dates were also local preferences that did not affect booking availability.
+- Impact: A Pandit or an operator using the Pandit's dashboard account can configure recurring customer booking hours; live Online/Chat Now presence stays independent. Date-specific time-off support remains outside the weekly schedule controls.
+
+## 2026-12-23 — Recheck the schedule when confirming a timed booking
+
+- Decision: Validate a submitted scheduled start time against the same backend-generated available slots used by customers immediately before creating the booking, and include existing booking buffers in the conflict check.
+- Why: A browser can hold a previously displayed time after a Pandit edits their schedule or another booking is confirmed. Booking confirmation must enforce the current server schedule and the same buffer rules as the slot list.
+- Impact: Direct or stale booking requests outside the active weekly schedule are rejected with a retryable slot-unavailable response; valid bookings continue through the existing wallet and confirmation flow.

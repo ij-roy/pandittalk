@@ -5,5 +5,6 @@ import { ExpertsService } from './experts.service';
 @Module({
   controllers: [ExpertsController],
   providers: [ExpertsService],
+  exports: [ExpertsService],
 })
 export class ExpertsModule {}

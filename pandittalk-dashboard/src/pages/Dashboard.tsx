@@ -1508,8 +1508,8 @@ export function Dashboard() {
                 </span>
                 <p className={styles.presenceHelp}>
                   {isOnline
-                    ? `Seekers can book you right now. ${onlineLabel}.`
-                    : 'Turn on when you are ready to take sessions.'}
+                    ? `You are available for Chat Now. Scheduled sessions use your saved booking hours. ${onlineLabel}.`
+                    : 'Turn on when you are ready for Chat Now. Scheduled session hours are managed in Profile.'}
                 </p>
               </div>
               <button
@@ -1530,7 +1530,7 @@ export function Dashboard() {
               </button>
             </div>
             <span className="sr-only" aria-live="polite">
-              {isOnline ? 'You are online for bookings' : 'You are offline'}
+              {isOnline ? 'You are online for Chat Now' : 'You are offline'}
             </span>
           </section>
 

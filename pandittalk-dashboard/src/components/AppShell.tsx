@@ -137,7 +137,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   isOnline ? styles.identityOnline : styles.identityOffline
                 }`}
               >
-                {isOnline ? 'Online for bookings' : 'Offline'}
+                {isOnline ? 'Online for Chat Now' : 'Offline'}
               </p>
             </div>
           </button>

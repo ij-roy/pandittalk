@@ -37,6 +37,17 @@ export interface PanditMe {
   isOnline: boolean;
 }
 
+export interface PanditWeeklyAvailabilityDay {
+  dayOfWeek: number;
+  enabled: boolean;
+  start: string;
+  end: string;
+}
+
+export interface PanditWeeklyAvailability {
+  days: PanditWeeklyAvailabilityDay[];
+}
+
 export interface BookingListItem {
   id: string;
   panditId: string;
